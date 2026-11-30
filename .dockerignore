@@ -1,0 +1,11 @@
+
+secrets.php
+.env
+.env.*
+.git
+.gitignore
+.vercel
+vendor/
+check-ssl.php
+test-connection.php
+test-supabase.php

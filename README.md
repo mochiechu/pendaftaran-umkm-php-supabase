@@ -1,0 +1,42 @@
+# Pendaftaran Website UMKM
+
+## Isi proyek
+- `public/index.php`: halaman formulir.
+- `public/style.css`: tampilan responsif.
+- `api/register.php`: validasi dan pengiriman data.
+- `config/database.php`: koneksi Supabase melalui REST API.
+- `supabase.sql`: tabel dan kebijakan database.
+
+## 1. Pasang logo
+Simpan logo sebagai `public/assets/logo.jpg`. Jika file gambar Anda PNG, ubah `src` di `public/index.php` menjadi `/assets/logo.png`.
+
+## 2. Siapkan Supabase
+1. Buat project di https://supabase.com.
+2. Buka SQL Editor, jalankan isi `supabase.sql`.
+3. Buka Project Settings > API.
+4. Salin Project URL dan `anon` key atau publishable key.
+5. Atur environment variables `SUPABASE_URL` dan salah satu dari `SUPABASE_ANON_KEY` atau `SUPABASE_PUBLISHABLE_KEY`.
+
+Jangan pernah menaruh `service_role` key di frontend atau membagikannya.
+
+## 3. Jalankan lokal dengan WAMP
+- Pastikan Apache dan PHP aktif.
+- Pastikan ekstensi PHP `curl` aktif.
+- Atur environment variables di konfigurasi Apache/PHP atau lingkungan server. `.env.example` hanya contoh; PHP tidak memuat file `.env` secara otomatis.
+- Letakkan folder proyek di `C:\wamp64\www\pendaftaran-umkm`.
+- Untuk URL lokal dengan struktur ini, buka `http://localhost/pendaftaran-umkm/public/`.
+- Jika koneksi HTTPS gagal karena sertifikat, atur `curl.cainfo` pada `php.ini` WAMP ke file bundle CA yang valid, lalu restart Apache. Verifikasi SSL tetap aktif.
+
+## Catatan kelengkapan form
+Versi awal ini hanya memuat pertanyaan yang terlihat dari halaman pertama Google Form: nama pemilik, nama usaha/brand, jenis usaha, nomor telepon, email aktif, dan kepemilikan domain. Pertanyaan pada halaman Google Form berikutnya belum tersedia, sehingga belum dimasukkan agar tidak mengarang field.
+
+## Deployment
+### Vercel
+1. Unggah proyek ke repository GitHub, lalu impor repository tersebut dari dashboard Vercel. Atur **Root Directory** ke folder yang berisi `Dockerfile.vercel` dan `Caddyfile`.
+2. Pada **Project Settings > Environment Variables**, tambahkan `SUPABASE_URL` dan `SUPABASE_PUBLISHABLE_KEY` (atau `SUPABASE_ANON_KEY`) untuk environment yang digunakan. Gunakan Project URL dan publishable/anon key dari Supabase; jangan gunakan `service_role`.
+3. Pastikan SQL di `supabase.sql` sudah dijalankan pada project Supabase yang sama, lalu deploy/redeploy. Vercel menggunakan container FrankenPHP dari `Dockerfile.vercel`; Caddy mengarahkan halaman utama ke formulir di `public/`.
+
+Vercel perlu membangun image container saat deploy. Untuk pengujian build lokal, Docker harus tersedia. Jika deployment lama masih memakai pengaturan framework atau build command khusus, pilih preset **Container** pada pengaturan project Vercel.
+
+### Formulir yang tersedia
+Formulir saat ini menyimpan nama pemilik, nama usaha/brand, jenis usaha, nomor telepon, email, dan kepemilikan domain. Kolom lain tidak ditambahkan karena daftar pertanyaan tambahan belum tersedia; samakan field form dan tabel Supabase jika ada pertanyaan tambahan yang harus dimasukkan.

@@ -1,0 +1,21 @@
+
+# Environment dan secret
+.env
+.env.*
+!.env.example
+secrets.php
+/config/secrets.php
+
+# Dependencies
+/vendor/
+
+# Vercel
+.vercel/
+
+# File sistem
+.DS_Store
+
+# File testing
+check-ssl.php
+test-connection.php
+test-supabase.php
