@@ -1,14 +1,17 @@
 # Pendaftaran Website UMKM
 
 ## Isi proyek
-- `public/index.php`: halaman formulir.
+- `public/index.php`: halaman formulir (desain SEH: hitam-putih, logo Supporter Entrepreneur Hub).
+- `public/success.php`: halaman "Terima kasih" setelah pendaftaran terkirim.
 - `public/style.css`: tampilan responsif.
-- `api/register.php`: validasi dan pengiriman data.
+- `public/assets/app.js`: validasi di browser (validasi utama tetap di server).
+- `public/assets/logo.jpg`: logo SEH.
+- `api/register.php`: validasi per kolom (di server) dan pengiriman data.
 - `config/database.php`: koneksi Supabase melalui REST API.
 - `supabase.sql`: tabel dan kebijakan database.
 
 ## 1. Pasang logo
-Simpan logo sebagai `public/assets/logo.jpg`. Jika file gambar Anda PNG, ubah `src` di `public/index.php` menjadi `/assets/logo.png`.
+Logo SEH sudah tersimpan di `public/assets/logo.jpg`. Jika ingin mengganti dengan file PNG, ubah `src` di `public/index.php` dan `public/success.php` menjadi `assets/logo.png`.
 
 ## 2. Siapkan Supabase
 1. Buat project di https://supabase.com.
@@ -28,7 +31,7 @@ Jangan pernah menaruh `service_role` key di frontend atau membagikannya.
 - Jika koneksi HTTPS gagal karena sertifikat, atur `curl.cainfo` pada `php.ini` WAMP ke file bundle CA yang valid, lalu restart Apache. Verifikasi SSL tetap aktif.
 
 ## Catatan kelengkapan form
-Versi awal ini hanya memuat pertanyaan yang terlihat dari halaman pertama Google Form: nama pemilik, nama usaha/brand, jenis usaha, nomor telepon, email aktif, dan kepemilikan domain. Pertanyaan pada halaman Google Form berikutnya belum tersedia, sehingga belum dimasukkan agar tidak mengarang field.
+Formulir ini memuat pertanyaan nama pemilik, nama usaha/brand, jenis usaha, nomor telepon, email aktif, dan kepemilikan domain. Jika menjawab Ya, pendaftar juga diminta mengisi nama domain. Pertanyaan pada halaman Google Form berikutnya belum tersedia, sehingga belum dimasukkan agar tidak mengarang field.
 
 ## Deployment
 ### Vercel
@@ -39,4 +42,9 @@ Versi awal ini hanya memuat pertanyaan yang terlihat dari halaman pertama Google
 Vercel perlu membangun image container saat deploy. Untuk pengujian build lokal, Docker harus tersedia. Jika deployment lama masih memakai pengaturan framework atau build command khusus, pilih preset **Container** pada pengaturan project Vercel.
 
 ### Formulir yang tersedia
-Formulir saat ini menyimpan nama pemilik, nama usaha/brand, jenis usaha, nomor telepon, email, dan kepemilikan domain. Kolom lain tidak ditambahkan karena daftar pertanyaan tambahan belum tersedia; samakan field form dan tabel Supabase jika ada pertanyaan tambahan yang harus dimasukkan.
+Formulir saat ini menyimpan nama pemilik, nama usaha/brand, jenis usaha, nomor telepon, email, kepemilikan domain, serta nama domain jika pendaftar menjawab Ya. Kolom lain tidak ditambahkan karena daftar pertanyaan tambahan belum tersedia; samakan field form dan tabel Supabase jika ada pertanyaan tambahan yang harus dimasukkan.
+
+## Catatan validasi
+- Setiap kolom divalidasi di server; pesan error tampil di bawah kolom yang salah dan isian tetap terisi.
+- Batas panjang di server sama dengan atribut `maxlength` di formulir. Nomor telepon: 8-20 karakter (angka, spasi, `+`, `-`, `(`, `)`).
+- Kolom tersembunyi `website` adalah jebakan untuk bot; jangan dihapus dan jangan diisi.

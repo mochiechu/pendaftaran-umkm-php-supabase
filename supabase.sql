@@ -10,6 +10,9 @@ create table if not exists public.umkm_registrations (
   created_at timestamptz not null default now()
 );
 
+alter table public.umkm_registrations
+  add column if not exists domain_name text;
+
 alter table public.umkm_registrations enable row level security;
 
 grant insert on table public.umkm_registrations to anon;

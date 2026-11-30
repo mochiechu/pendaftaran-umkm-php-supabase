@@ -1,4 +1,3 @@
-
 <?php
 
 function supabase_config(): array
