@@ -9,6 +9,7 @@
 - `api/register.php`: validasi per kolom (di server) dan pengiriman data.
 - `config/database.php`: koneksi Supabase melalui REST API.
 - `supabase.sql`: tabel dan kebijakan database.
+- `admin-pendaftaran/admin/`: panel untuk melihat pendaftaran yang masuk ke tabel Supabase yang sama.
 
 ## 1. Pasang logo
 Logo SEH sudah tersimpan di `public/assets/logo.jpg`. Jika ingin mengganti dengan file PNG, ubah `src` di `public/index.php` dan `public/success.php` menjadi `assets/logo.png`.
@@ -21,6 +22,10 @@ Logo SEH sudah tersimpan di `public/assets/logo.jpg`. Jika ingin mengganti denga
 5. Atur environment variables `SUPABASE_URL` dan salah satu dari `SUPABASE_ANON_KEY` atau `SUPABASE_PUBLISHABLE_KEY`.
 
 Jangan pernah menaruh `service_role` key di frontend atau membagikannya.
+
+## Panel admin pendaftaran
+Panel admin berada di `/admin-pendaftaran/admin/` (lokal WAMP: `http://localhost/pendaftaran-umkm-php-supabase/admin-pendaftaran/admin/`).
+Jalankan juga `admin-pendaftaran/supabase-admin.sql` setelah `supabase.sql`, lalu atur `SUPABASE_SERVICE_ROLE_KEY` dan kredensial admin seperti dijelaskan di [panduan panel admin](admin-pendaftaran/ADMIN-README.md). Panel menggunakan URL project Supabase yang sama dengan formulir, sehingga pendaftaran berhasil dikirim akan muncul pada daftar admin.
 
 ## 3. Jalankan lokal dengan WAMP
 - Pastikan Apache dan PHP aktif.

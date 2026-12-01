@@ -19,3 +19,5 @@ secrets.php
 check-ssl.php
 test-connection.php
 test-supabase.php
+
+/admin-pendaftaran/
