@@ -13,7 +13,7 @@
 - `admin-pendaftaran/admin/`: panel untuk melihat pendaftaran yang masuk ke tabel Supabase yang sama.
 
 ## 1. Pasang logo
-Logo SEH sudah tersimpan di `public/assets/logo.jpg`. Jika ingin mengganti dengan file PNG, ubah `src` di `public/index.php` dan `public/success.php` menjadi `assets/logo.png`.
+Logo SEH sudah tersimpan di `public/assets/logo.jpg`. Jika ingin mengganti dengan file PNG, ubah `src` di `index.php` dan `public/success.php` menjadi `public/assets/logo.png`.
 
 ## 2. Siapkan Supabase
 1. Buat project di https://supabase.com.
