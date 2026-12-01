@@ -4,7 +4,5 @@
 
     encode zstd gzip
 
-    redir / /public/index.php 302
-
     php_server
 }

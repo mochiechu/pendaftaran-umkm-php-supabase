@@ -5,7 +5,7 @@ session_start();
 require_once __DIR__ . '/../config/database.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: ../public/index.php');
+    header('Location: ../index.php');
     exit;
 }
 
@@ -21,7 +21,7 @@ function text_length(string $value): int
 
 // Kolom jebakan untuk bot: manusia tidak melihat dan tidak mengisinya.
 if (input('website') !== '') {
-    header('Location: ../public/success.php');
+    header('Location: ../success.php');
     exit;
 }
 
@@ -69,7 +69,7 @@ if ($errors) {
     $_SESSION['field_errors'] = $errors;
     $_SESSION['form_errors'] = ['Periksa kembali isian yang ditandai.'];
     $_SESSION['old'] = $_POST;
-    header('Location: ../public/index.php?status=invalid');
+    header('Location: ../index.php?status=invalid');
     exit;
 }
 
@@ -85,7 +85,7 @@ try {
     ];
 
     supabase_insert('umkm_registrations', $payload);
-    header('Location: ../public/success.php');
+    header('Location: ../success.php');
     exit;
 } catch (Throwable $e) {
     error_log('Gagal mengirim pendaftaran UMKM ke Supabase: ' . $e->getMessage());
@@ -94,6 +94,6 @@ try {
     ];
     $_SESSION['old'] = $_POST;
 
-    header('Location: ../public/index.php?status=error');
+    header('Location: ../index.php?status=error');
     exit;
 }

@@ -24,24 +24,24 @@ function field_error(array $field_errors, string $name, string $default): string
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Formulir Pendaftaran Website — SEH</title>
-  <link rel="icon" href="assets/logo.jpg">
+  <link rel="icon" href="public/assets/logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="public/style.css">
 </head>
 <body>
   <main class="page">
     <div class="card">
       <header class="hero">
-        <img class="logo" src="assets/logo.jpg" alt="Logo Supporter Entrepreneur Hub">
+        <img class="logo" src="public/assets/logo.jpg" alt="Logo Supporter Entrepreneur Hub">
         <p class="eyebrow">Supporter Entrepreneur Hub</p>
         <h1>Formulir Pendaftaran Website</h1>
         <p class="hero-copy">Isi data usahamu, tim kami akan menghubungi untuk langkah berikutnya.</p>
         <p class="req-note"><span class="required">*</span> Wajib diisi</p>
       </header>
 
-      <form id="form" class="form-card" method="post" action="../api/register.php" novalidate>
+      <form id="form" class="form-card" method="post" action="api/register.php" novalidate>
         <?php if ($errors): ?>
           <div class="notice error" role="alert">
             <?php foreach ($errors as $error): ?><p><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p><?php endforeach; ?>
@@ -106,6 +106,6 @@ function field_error(array $field_errors, string $name, string $default): string
     </div>
     <footer>© <?= date('Y') ?> · Supporter Entrepreneur Hub</footer>
   </main>
-  <script src="assets/app.js"></script>
+  <script src="public/assets/app.js"></script>
 </body>
 </html>

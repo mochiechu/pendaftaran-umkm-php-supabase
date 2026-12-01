@@ -1,8 +1,9 @@
 # Pendaftaran Website UMKM
 
 ## Isi proyek
-- `public/index.php`: halaman formulir (desain SEH: hitam-putih, logo Supporter Entrepreneur Hub).
-- `public/success.php`: halaman "Terima kasih" setelah pendaftaran terkirim.
+- `index.php`: halaman utama formulir (desain SEH: hitam-putih, logo Supporter Entrepreneur Hub).
+- `success.php`: halaman "Terima kasih" setelah pendaftaran terkirim.
+- `public/success.php`: tampilan halaman konfirmasi.
 - `public/style.css`: tampilan responsif.
 - `public/assets/app.js`: validasi di browser (validasi utama tetap di server).
 - `public/assets/logo.jpg`: logo SEH.
@@ -32,7 +33,7 @@ Jalankan juga `admin-pendaftaran/supabase-admin.sql` setelah `supabase.sql`, lal
 - Pastikan ekstensi PHP `curl` aktif.
 - Atur environment variables di konfigurasi Apache/PHP atau lingkungan server. `.env.example` hanya contoh; PHP tidak memuat file `.env` secara otomatis.
 - Letakkan folder proyek di `C:\wamp64\www\pendaftaran-umkm`.
-- Untuk URL lokal dengan struktur ini, buka `http://localhost/pendaftaran-umkm/public/`.
+- Buka `http://localhost/pendaftaran-umkm/`; halaman utama tidak lagi memakai `/public` di URL.
 - Jika koneksi HTTPS gagal karena sertifikat, atur `curl.cainfo` pada `php.ini` WAMP ke file bundle CA yang valid, lalu restart Apache. Verifikasi SSL tetap aktif.
 
 ## Catatan kelengkapan form
@@ -42,7 +43,7 @@ Formulir ini memuat pertanyaan nama pemilik, nama usaha/brand, jenis usaha, nomo
 ### Vercel
 1. Unggah proyek ke repository GitHub, lalu impor repository tersebut dari dashboard Vercel. Atur **Root Directory** ke folder yang berisi `Dockerfile.vercel` dan `Caddyfile`.
 2. Pada **Project Settings > Environment Variables**, tambahkan `SUPABASE_URL` dan `SUPABASE_PUBLISHABLE_KEY` (atau `SUPABASE_ANON_KEY`) untuk environment yang digunakan. Gunakan Project URL dan publishable/anon key dari Supabase; jangan gunakan `service_role`.
-3. Pastikan SQL di `supabase.sql` sudah dijalankan pada project Supabase yang sama, lalu deploy/redeploy. Vercel menggunakan container FrankenPHP dari `Dockerfile.vercel`; Caddy mengarahkan halaman utama ke formulir di `public/`.
+3. Pastikan SQL di `supabase.sql` sudah dijalankan pada project Supabase yang sama, lalu deploy/redeploy. Vercel menggunakan container FrankenPHP dari `Dockerfile.vercel`; Caddy menyajikan halaman utama dari `index.php` di root proyek.
 
 Vercel perlu membangun image container saat deploy. Untuk pengujian build lokal, Docker harus tersedia. Jika deployment lama masih memakai pengaturan framework atau build command khusus, pilih preset **Container** pada pengaturan project Vercel.
 
